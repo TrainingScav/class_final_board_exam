@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시글 작성</title>
+    <link rel="stylesheet" href="/css/normalize.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/post_write.css">
+</head>
+<body>
+{{> layout/header}}
+
+<main class="main">
+    <div class="container">
+        <div class="write-wrapper">
+            <form class="write-form">
+                <input type="text" class="input-title" placeholder="제목을 입력하세요" required>
+
+                <div class="form-row">
+                    <select class="select-category" required>
+                        <option value="">카테고리 선택</option>
+                        <option value="dev">개발</option>
+                        <option value="design">디자인</option>
+                        <option value="business">비즈니스</option>
+                        <option value="etc">기타</option>
+                    </select>
+                </div>
+
+                <textarea class="textarea-content" placeholder="내용을 입력하세요..." rows="20" required></textarea>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-publish">발행</button>
+                    <button type="button" class="btn-cancel">취소</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+{{> layout/footer}}
+
+<script>
+    // 이미지 미리보기
+    document.getElementById('coverImage').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('imagePreview').innerHTML =
+                    `<img src="${e.target.result}" alt="Preview"><button class="remove-image" onclick="removeImage()">✕</button>`;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function removeImage() {
+        document.getElementById('coverImage').value = '';
+        document.getElementById('imagePreview').innerHTML = '';
+    }
+
+    // 실시간 미리보기
+    document.querySelector('.input-title').addEventListener('input', function() {
+        document.querySelector('.preview-title').textContent = this.value || '제목이 여기에 표시됩니다';
+    });
+
+    document.querySelector('.textarea-content').addEventListener('input', function() {
+        const text = this.value.slice(0, 100) + (this.value.length > 100 ? '...' : '');
+        document.querySelector('.preview-excerpt').textContent = text || '내용 미리보기...';
+    });
+
+    document.querySelector('.select-category').addEventListener('change', function() {
+        document.querySelector('.preview-category').textContent = this.options[this.selectedIndex].text;
+    });
+
+    document.querySelector('.input-tags').addEventListener('input', function() {
+        const tags = this.value.split(',').map(t => t.trim()).filter(t => t);
+        document.querySelector('.preview-tags').innerHTML = tags.map(tag =>
+            `<span class="preview-tag">${tag}</span>`
+        ).join('');
+    });
+
+    // 임시저장
+    document.querySelector('.btn-save-temp').addEventListener('click', function() {
+        alert('임시저장되었습니다!');
+    });
+
+    // 취소
+    document.querySelector('.btn-cancel').addEventListener('click', function() {
+        if (confirm('작성을 취소하시겠습니까?')) {
+            location.href = '/main';
+        }
+    });
+
+    // 발행
+    document.querySelector('.btn-publish').addEventListener('click', function() {
+        alert('게시글이 발행되었습니다!');
+    });
+</script>
+</body>
+</html>

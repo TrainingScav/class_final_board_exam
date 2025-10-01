@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지</title>
+    <link rel="stylesheet" href="/css/normalize.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/mypage.css">
+</head>
+<body>
+{{> layout/header}}
+
+<main class="main">
+    <div class="container">
+        <h1 class="page-title">마이페이지</h1>
+
+        <div class="mypage-grid">
+            <!-- 프로필 섹션 -->
+            <section class="profile-section">
+                <div class="profile-card">
+                    <img src="https://ui-avatars.com/api/?name=User&background=667eea&color=fff&size=120" alt="프로필" class="profile-image">
+                    <h2>사용자님</h2>
+                    <p class="profile-email">user@example.com</p>
+                    <p class="profile-date">가입일: 2025.01.15</p>
+                    <button class="btn-edit-profile">프로필 수정</button>
+                </div>
+
+                <!-- 통계 -->
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <span class="stat-number">42</span>
+                        <span class="stat-label">게시글</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">128</span>
+                        <span class="stat-label">댓글</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1.2K</span>
+                        <span class="stat-label">팔로워</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 컨텐츠 섹션 -->
+            <section class="content-section">
+                <!-- 탭 -->
+                <div class="tabs">
+                    <button class="tab active" data-tab="posts">내 게시글</button>
+                    <button class="tab" data-tab="comments">내 댓글</button>
+                    <button class="tab" data-tab="bookmarks">북마크</button>
+                </div>
+
+                <!-- 내 게시글 -->
+                <div class="tab-content active" id="posts">
+                    <div class="post-list">
+                        <article class="post-item">
+                            <div class="post-info">
+                                <h3>Spring Boot 프로젝트 시작하기</h3>
+                                <p class="post-meta">개발 • 2일 전 • 👁️ 1,234 💬 45 ❤️ 128</p>
+                            </div>
+                            <div class="post-actions">
+                                <button class="btn-small">수정</button>
+                                <button class="btn-small btn-danger">삭제</button>
+                            </div>
+                        </article>
+
+                        <article class="post-item">
+                            <div class="post-info">
+                                <h3>React 최신 트렌드 정리</h3>
+                                <p class="post-meta">프론트엔드 • 5일 전 • 👁️ 856 💬 23 ❤️ 67</p>
+                            </div>
+                            <div class="post-actions">
+                                <button class="btn-small">수정</button>
+                                <button class="btn-small btn-danger">삭제</button>
+                            </div>
+                        </article>
+
+                        <article class="post-item">
+                            <div class="post-info">
+                                <h3>데이터베이스 최적화 팁</h3>
+                                <p class="post-meta">데이터베이스 • 1주 전 • 👁️ 643 💬 18 ❤️ 52</p>
+                            </div>
+                            <div class="post-actions">
+                                <button class="btn-small">수정</button>
+                                <button class="btn-small btn-danger">삭제</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 내 댓글 -->
+                <div class="tab-content" id="comments">
+                    <div class="comment-list">
+                        <div class="comment-item">
+                            <p class="comment-text">정말 유익한 글이네요! 초보자 입장에서 이해하기 쉽게 설명해주셔서 감사합니다 👍</p>
+                            <p class="comment-meta">JPA 기초 완벽 가이드 • 2시간 전</p>
+                        </div>
+
+                        <div class="comment-item">
+                            <p class="comment-text">좋은 내용 감사합니다. 다음 편도 기대됩니다!</p>
+                            <p class="comment-meta">REST API 설계 원칙 • 5시간 전</p>
+                        </div>
+
+                        <div class="comment-item">
+                            <p class="comment-text">코드 예제가 정말 깔끔하네요. 따라하기 좋습니다!</p>
+                            <p class="comment-meta">Spring Security 설정하기 • 1일 전</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 북마크 -->
+                <div class="tab-content" id="bookmarks">
+                    <div class="post-list">
+                        <article class="post-item">
+                            <div class="post-info">
+                                <h3>Docker 완벽 가이드</h3>
+                                <p class="post-meta">DevOps • 김철수 • 👁️ 2.1K</p>
+                            </div>
+                            <button class="btn-small btn-danger">삭제</button>
+                        </article>
+
+                        <article class="post-item">
+                            <div class="post-info">
+                                <h3>클린 코드 작성 방법</h3>
+                                <p class="post-meta">개발 • 이영희 • 👁️ 1.8K</p>
+                            </div>
+                            <button class="btn-small btn-danger">삭제</button>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+{{> layout/footer}}
+
+<script>
+    // 탭 전환
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetTab = tab.dataset.tab;
+
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(tc => tc.classList.remove('active'));
+
+            tab.classList.add('active');
+            document.getElementById(targetTab).classList.add('active');
+        });
+    });
+
+    // 프로필 수정
+    document.querySelector('.btn-edit-profile').addEventListener('click', () => {
+        alert('프로필 수정 기능');
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입</title>
+    <link rel="stylesheet" href="/css/normalize.css">
+    <link rel="stylesheet" href="/css/signup.css">
+</head>
+<body>
+<div class="signup-container">
+    <div class="logo">
+        <div class="logo-icon">✨</div>
+        <h1>회원가입</h1>
+        <p class="subtitle">새로운 계정을 만들어보세요</p>
+    </div>
+
+    <form action="/user/signup" method="POST">
+
+        <div class="form-group">
+            <label for="name"><span class="required">*</span> 이름</label>
+            <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    maxlength="20"
+                    placeholder="홍길동"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="email"><span class="required">*</span> 이메일</label>
+            <input
+                    type="text"
+                    id="email"
+                    name="email"
+                    maxlength="50"
+                    placeholder="your@email.com"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="nickname"><span class="required">*</span> 사용자명</label>
+            <input
+                    type="text"
+                    id="nickname"
+                    name="nickname"
+                    maxlength="15"
+                    placeholder="username123"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password"><span class="required">*</span> 비밀번호</label>
+            <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    maxlength="20"
+                    placeholder="••••••••"
+            >
+            <div class="password-strength" id="passwordStrength">
+                <div class="strength-bar"></div>
+            </div>
+            <p class="hint">최소 8자 이상, 영문/숫자/특수문자 포함</p>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword"><span class="required">*</span> 비밀번호 확인</label>
+            <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    maxlength="20"
+                    placeholder="••••••••"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="phone">전화번호(하이픈포함)</label>
+            <input
+                    type="text"
+                    id="phone"
+                    name="phone"
+                    maxlength="13"
+                    placeholder="010-1234-5678"
+            >
+        </div>
+
+        <div class="checkbox-group">
+            <label class="checkbox-label">
+                <input type="checkbox" name="terms">
+                <span>이용약관 및 개인정보처리방침에 동의합니다 <span class="required">*</span></span>
+            </label>
+        </div>
+
+        <div class="checkbox-group">
+            <label class="checkbox-label">
+                <input type="checkbox" name="marketing">
+                <span>마케팅 정보 수신에 동의합니다 (선택)</span>
+            </label>
+        </div>
+
+        <button type="submit" class="btn-signup">가입하기</button>
+    </form>
+
+    <div class="divider">
+        <span>또는</span>
+    </div>
+
+    <p class="login-link">
+        이미 계정이 있으신가요? <a href="/login">로그인</a>
+    </p>
+</div>
+
+<script>
+
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const strengthBar = document.querySelector('.strength-bar');
+
+    const form = document.querySelector('form');
+    const submitBtn = document.querySelector('.btn-signup');
+
+    // 비밀번호 강도 체크
+    passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        let strength = 0;
+
+        if (password.length >= 8) strength++;
+        if (password.match(/[a-z]/)) strength++;
+        if (password.match(/[A-Z]/)) strength++;
+        if (password.match(/[0-9]/)) strength++;
+        if (password.match(/[^a-zA-Z0-9]/)) strength++;
+
+        strengthBar.className = 'strength-bar';
+
+        if (strength === 0) {
+            strengthBar.classList.add('strength-none');
+        } else if (strength <= 2) {
+            strengthBar.classList.add('strength-weak');
+        } else if (strength <= 4) {
+            strengthBar.classList.add('strength-medium');
+        } else {
+            strengthBar.classList.add('strength-strong');
+        }
+    });
+
+    // 폼 제출 이벤트
+    submitBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        // 유효성 검사 결과에 따라 분기
+        if (!validateForm()) {
+            return; // false면 여기서 중단
+        }
+
+        form.submit();
+
+    });
+
+    function validateForm() {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const nickname = document.getElementById('nickname').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const termsChecked = document.querySelector('input[name="terms"]').checked;
+
+        // 필수값 체크
+        if (!name) {
+            alert('이름을 입력해주세요');
+            return false;
+        }
+
+        if (!email) {
+            alert('이메일을 입력해주세요');
+            return false;
+        }
+
+        // 이메일 형식 체크
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('올바른 이메일 형식이 아닙니다');
+            return false;
+        }
+
+        if (!nickname) {
+            alert('닉네임을 입력해주세요');
+            return false;
+        }
+
+        // 비밀번호 길이 체크
+        if (password.length < 8) {
+            alert('비밀번호는 8자 이상이어야 합니다');
+            return false;
+        }
+
+        // 비밀번호 영문 체크
+        if (!/[a-zA-Z]/.test(password)) {
+            alert('비밀번호에 영문을 포함해야 합니다');
+            return false;
+        }
+
+        // 비밀번호 숫자 체크
+        if (!/[0-9]/.test(password)) {
+            alert('비밀번호에 숫자를 포함해야 합니다');
+            return false;
+        }
+
+        // 비밀번호 특수문자 체크
+        if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+            alert('비밀번호에 특수문자를 포함해야 합니다');
+            return false;
+        }
+
+        // 비밀번호 확인
+        if (password !== confirmPassword) {
+            alert('비밀번호가 일치하지 않습니다');
+            return false;
+        }
+
+        // 약관 동의 체크
+        if (!termsChecked) {
+            alert('이용약관에 동의해주세요');
+            return false;
+        }
+
+        return true; // 모든 검증 통과
+    }
+</script>
+</body>
+</html>

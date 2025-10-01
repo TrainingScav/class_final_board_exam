@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메인 대시보드</title>
+    <link rel="stylesheet" href="/css/normalize.css">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<!-- 헤더 -->
+{{> layout/header}}
+
+<!-- 메인 컨텐츠 -->
+<main class="main">
+    <div class="container">
+        <!-- 환영 섹션 -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h1>환영합니다! 👋</h1>
+                <p>오늘도 멋진 하루 되세요. 새로운 게시글을 작성하거나 다른 사용자들의 글을 살펴보세요.</p>
+            </div>
+            <button class="btn-primary" onclick="location.href='post/write'">
+                <span>✏️</span> 새 글 작성
+            </button>
+        </section>
+
+        <!-- 통계 카드 -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    📄
+                </div>
+                <div class="stat-info">
+                    <h3>전체 게시글</h3>
+                    <p class="stat-number">1,234</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    👥
+                </div>
+                <div class="stat-info">
+                    <h3>회원 수</h3>
+                    <p class="stat-number">567</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    ⭐
+                </div>
+                <div class="stat-info">
+                    <h3>리뷰</h3>
+                    <p class="stat-number">2,891</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    🔥
+                </div>
+                <div class="stat-info">
+                    <h3>오늘의 게시글</h3>
+                    <p class="stat-number">42</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 메인 콘텐츠 그리드 -->
+        <div class="content-grid">
+            <!-- 최신 게시글 -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>최신 게시글</h2>
+                    <a href="#" class="view-all">전체보기 →</a>
+                </div>
+
+                <div class="post-list">
+                    <article class="post-item">
+                        <div class="post-header">
+                            <img src="https://ui-avatars.com/api/?name=Kim&background=667eea&color=fff" alt="User" class="post-avatar">
+                            <div class="post-meta">
+                                <h3 class="post-title">Spring Boot 프로젝트 시작하기</h3>
+                                <p class="post-info">김철수 • 2시간 전</p>
+                            </div>
+                        </div>
+                        <p class="post-excerpt">Spring Boot로 웹 애플리케이션을 개발하는 방법에 대해 알아봅시다...</p>
+                        <div class="post-footer">
+                            <span class="post-tag">개발</span>
+                            <div class="post-stats">
+                                <span>👁️ 124</span>
+                                <span>💬 8</span>
+                                <span>❤️ 23</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="post-item">
+                        <div class="post-header">
+                            <img src="https://ui-avatars.com/api/?name=Lee&background=f093fb&color=fff" alt="User" class="post-avatar">
+                            <div class="post-meta">
+                                <h3 class="post-title">React 최신 트렌드 정리</h3>
+                                <p class="post-info">이영희 • 5시간 전</p>
+                            </div>
+                        </div>
+                        <p class="post-excerpt">2025년 React 개발 트렌드와 새로운 기능들을 정리해봤습니다...</p>
+                        <div class="post-footer">
+                            <span class="post-tag">프론트엔드</span>
+                            <div class="post-stats">
+                                <span>👁️ 256</span>
+                                <span>💬 15</span>
+                                <span>❤️ 45</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="post-item">
+                        <div class="post-header">
+                            <img src="https://ui-avatars.com/api/?name=Park&background=4facfe&color=fff" alt="User" class="post-avatar">
+                            <div class="post-meta">
+                                <h3 class="post-title">데이터베이스 최적화 팁</h3>
+                                <p class="post-info">박민수 • 1일 전</p>
+                            </div>
+                        </div>
+                        <p class="post-excerpt">쿼리 성능을 개선하는 실용적인 방법들을 공유합니다...</p>
+                        <div class="post-footer">
+                            <span class="post-tag">데이터베이스</span>
+                            <div class="post-stats">
+                                <span>👁️ 189</span>
+                                <span>💬 12</span>
+                                <span>❤️ 34</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 페이징 -->
+                <div class="pagination">
+                    <button class="page-btn" disabled>‹</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <button class="page-btn">›</button>
+                </div>
+            </section>
+
+            <!--
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">🌟 인기 리뷰</h3>
+                    <div class="review-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-rating">⭐⭐⭐⭐⭐</span>
+                                <span class="review-score">5.0</span>
+                            </div>
+                            <p class="review-text">정말 유용한 정보였습니다!</p>
+                            <p class="review-author">by 홍길동</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-rating">⭐⭐⭐⭐</span>
+                                <span class="review-score">4.0</span>
+                            </div>
+                            <p class="review-text">좋은 내용 감사합니다.</p>
+                            <p class="review-author">by 김영수</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="review-rating">⭐⭐⭐⭐⭐</span>
+                                <span class="review-score">5.0</span>
+                            </div>
+                            <p class="review-text">완벽한 설명이었어요!</p>
+                            <p class="review-author">by 최지은</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">🏷️ 인기 태그</h3>
+                    <div class="tag-cloud">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Spring</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Database</span>
+                        <span class="tag">AWS</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">📢 공지사항</h3>
+                    <div class="notice-list">
+                        <a href="#" class="notice-item">
+                            <span class="notice-badge">NEW</span>
+                            <span>서비스 업데이트 안내</span>
+                        </a>
+                        <a href="#" class="notice-item">
+                            <span>이용약관 개정 안내</span>
+                        </a>
+                        <a href="#" class="notice-item">
+                            <span>정기 점검 일정 안내</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+            -->
+        </div>
+    </div>
+</main>
+
+{{> layout/footer}}
+
+<script>
+
+    // 검색 기능
+    const searchInput = document.querySelector('.search-input');
+    const searchBtn = document.querySelector('.search-btn');
+
+    searchBtn.addEventListener('click', function() {
+        if (searchInput.value.trim()) {
+            alert('검색어: ' + searchInput.value);
+        }
+    });
+
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter' && this.value.trim()) {
+            alert('검색어: ' + this.value);
+        }
+    });
+</script>
+</body>
+</html>
